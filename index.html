@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>Clubex Game Zone — Jogos para PC e Android</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">G</span> CLUBEX <span>GAME ZONE</span></a>
+    <nav><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a></nav>
+    <button class="admin-open" id="adminOpen">⚙ Painel admin</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SUA PRÓXIMA AVENTURA COMEÇA AQUI</p>
+        <h1>DESCUBRA.<br><span>JOGUE.</span> REPITA.</h1>
+        <p class="hero-sub">Encontre jogos para PC e Android em um só lugar. Explore a biblioteca e acesse as páginas oficiais de download.</p>
+        <a class="primary-btn" href="#catalogo">Explorar jogos <b>↘</b></a>
+      </div>
+      <div class="hero-art" aria-label="Arte abstrata gamer">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-symbol">Ｇ</div><div class="hero-tag">PLAYER<br>ONE</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="gameCount">0</strong><span>JOGOS NA BIBLIOTECA</span></div>
+      <div><strong>PC + ANDROID</strong><span>PLATAFORMAS</span></div>
+      <div><strong>100%</strong><span>LINKS ORGANIZADOS</span></div>
+    </section>
+
+    <section class="catalog" id="catalogo">
+      <div class="section-heading">
+        <div><p class="eyebrow">BIBLIOTECA</p><h2>Explore os jogos</h2></div>
+        <label class="search"><span>⌕</span><input id="searchInput" placeholder="Buscar jogo..." aria-label="Buscar jogo"></label>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="Todos">Todos</button>
+        <button class="filter" data-filter="PC">PC</button>
+        <button class="filter" data-filter="Android">Android</button>
+        <button class="filter" data-filter="Ação">Ação</button>
+        <button class="filter" data-filter="Aventura">Aventura</button>
+        <button class="filter" data-filter="RPG">RPG</button>
+        <button class="filter" data-filter="Corrida">Corrida</button>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+      <div class="empty hidden" id="emptyState"><div>⌁</div><h3>Nenhum jogo encontrado</h3><p>Tente outra busca ou categoria.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">G</span> CLUBEX <span>GAME ZONE</span></a><p>Clubex Game Zone é um catálogo independente. Os downloads são hospedados por seus respectivos responsáveis.</p><small>© <span id="year"></span> GameZone</small></footer>
+
+  <div class="modal hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-card">
+      <button class="close" id="closeAdmin" aria-label="Fechar">×</button>
+      <div id="loginView">
+        <p class="eyebrow">ÁREA RESTRITA</p><h2 id="adminTitle">Painel administrativo</h2>
+        <p class="muted">Entre para gerenciar os jogos do catálogo.</p>
+        <form id="loginForm">
+          <label>Senha de administrador<input id="adminPassword" type="password" placeholder="Digite a senha" required></label>
+          <button class="primary-btn full" type="submit">Entrar no painel</button>
+        </form>
+        <p class="hint">Senha inicial: <b>gamezone123</b>. Altere no arquivo app.js antes de publicar.</p>
+        <p class="error" id="loginError"></p>
+      </div>
+
+      <div id="dashboardView" class="hidden">
+        <p class="eyebrow">GERENCIAMENTO</p><h2>Biblioteca de jogos</h2>
+        <form id="gameForm" class="game-form">
+          <input type="hidden" id="editId">
+          <label>Nome do jogo<input id="gameName" maxlength="70" placeholder="Ex.: Meu jogo" required></label>
+          <div class="form-row">
+            <label>Plataforma<select id="gamePlatform"><option>PC</option><option>Android</option><option>PC e Android</option></select></label>
+            <label>Categoria<select id="gameCategory"><option>Ação</option><option>Aventura</option><option>RPG</option><option>Corrida</option><option>Estratégia</option><option>Indie</option><option>Outro</option></select></label>
+          </div>
+          <label>URL da imagem de capa<input id="gameImage" type="url" placeholder="https://..."></label>
+          <label>Descrição<textarea id="gameDescription" rows="3" maxlength="240" placeholder="Conte um pouco sobre o jogo..." required></textarea></label>
+          <label>Link de download oficial<input id="gameUrl" type="url" placeholder="https://..." required></label>
+          <div class="form-actions"><button class="primary-btn" type="submit" id="saveGame">Adicionar jogo</button><button class="secondary-btn hidden" type="button" id="cancelEdit">Cancelar edição</button></div>
+        </form>
+        <div class="admin-list-heading"><h3>Jogos cadastrados</h3><span id="adminCount"></span></div>
+        <div id="adminList" class="admin-list"></div>
+        <button class="logout" id="logout">Sair do painel</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
